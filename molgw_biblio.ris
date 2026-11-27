@@ -1,3 +1,42 @@
+
+TY  - JOUR
+AU  - Pavlyukh, Yaroslav
+AU  - Bruneval, Fabien
+AU  - Förster, Arno
+T1  - Approaching Coupled Cluster Accuracy with Positive Semidefinite Vertex Corrected Self-Energies
+PY  - 2026
+Y1  - 2026/11/24
+DO  - 10.1021/acs.jctc.6c01644
+JO  - Journal of Chemical Theory and Computation
+JA  - J. Chem. Theory Comput.
+VL  - 22
+IS  - 22
+SP  - 11945
+EP  - 11957
+SN  - 1549-9618
+Y2  - 11/27/2026
+UR  - https://doi.org/10.1021/acs.jctc.6c01644
+ER  -
+
+TY  - JOUR
+AU  - Bruneval, Fabien
+AU  - Verzijl, Erik
+AU  - Förster, Arno
+AU  - Rodriguez-Mayorga, Mauricio
+T1  - GW reduced density matrix from iterated linearized Dyson equation
+PY  - 2026
+Y1  - 2026/11/03
+DO  - 10.1063/5.0352663
+JO  - The Journal of Chemical Physics
+JA  - J. Chem. Phys.
+VL  - 165
+IS  - 17
+SP  - 174114
+SN  - 0021-9606
+Y2  - 11/27/2026
+UR  - https://doi.org/10.1063/5.0352663
+ER  -
+
 TY  - JOUR
 AU  - Singh, Aditi
 AU  - Jana, Subrata
