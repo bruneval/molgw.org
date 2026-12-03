@@ -3,7 +3,7 @@
 --->
 # Input variable list
 
-*Version 3.4*
+*Version 3.5*
 
 ---
 
@@ -25,7 +25,9 @@
 [length_unit](#length_unit)
 [magnetization](#magnetization)
 [natom](#natom)
+[natom_projectile](#natom_projectile)
 [nghost](#nghost)
+[nghost_projectile](#nghost_projectile)
 [nspin](#nspin)
 [poscar_file](#poscar_file)
 [temperature](#temperature)
@@ -45,6 +47,7 @@
 [ecp_elements](#ecp_elements)
 [ecp_quality](#ecp_quality)
 [ecp_type](#ecp_type)
+[eri3_filter_tolerance](#eri3_filter_tolerance)
 [eri3_genuine](#eri3_genuine)
 [even_tempered_alpha](#even_tempered_alpha)
 [even_tempered_beta](#even_tempered_beta)
@@ -72,8 +75,6 @@
 [parabolic_conf](#parabolic_conf)
 [rwconfinement](#rwconfinement)
 [harmonium](#harmonium)
-[approx_h_x2c](#approx_h_x2c)
-[check_cdsc_x2c](#check_cdsc_x2c)
 
 
 ## Self-consistency input variables
@@ -110,6 +111,7 @@
 [ci_nstate_self](#ci_nstate_self)
 [ci_spin_multiplicity](#ci_spin_multiplicity)
 [ci_type](#ci_type)
+[correlation_singles](#correlation_singles)
 [cphf_cpks_0](#cphf_cpks_0)
 [dft_core](#dft_core)
 [ecp_small_basis](#ecp_small_basis)
@@ -125,6 +127,19 @@
 [nexcitation](#nexcitation)
 [nomega_chi_imag](#nomega_chi_imag)
 [nomega_chi_real](#nomega_chi_real)
+[srg_s](#srg_s)
+[srg_method](#srg_method)
+[srg_grid_file](#srg_grid_file)
+[srg_nblock_max](#srg_nblock_max)
+[srg_fit](#srg_fit)
+[srg_stream_w](#srg_stream_w)
+[srg_single_precision](#srg_single_precision)
+[srg_nodes_per_delta](#srg_nodes_per_delta)
+[srg_nodes_coarse](#srg_nodes_coarse)
+[srg_stage_tol](#srg_stage_tol)
+[srg_nomega](#srg_nomega)
+[srg_dfac](#srg_dfac)
+[srg_dmax](#srg_dmax)
 [nomega_sigma](#nomega_sigma)
 [nomega_sigma_calc](#nomega_sigma_calc)
 [nstep_dav](#nstep_dav)
@@ -138,6 +153,16 @@
 [rcut_mbpt](#rcut_mbpt)
 [rdm_filtering_mo](#rdm_filtering_mo)
 [rdm_filtering_no](#rdm_filtering_no)
+[scgw_beta](#scgw_beta)
+[scgw_e_tol](#scgw_e_tol)
+[scgw_ir_eps](#scgw_ir_eps)
+[scgw_diis_history](#scgw_diis_history)
+[scgw_lw](#scgw_lw)
+[scgw_mixing](#scgw_mixing)
+[scgw_npade](#scgw_npade)
+[scgw_nscf](#scgw_nscf)
+[scgw_save_memory](#scgw_save_memory)
+[scgw_wmax_fact](#scgw_wmax_fact)
 [scissor](#scissor)
 [selfenergy_state_max](#selfenergy_state_max)
 [selfenergy_state_min](#selfenergy_state_min)
@@ -153,6 +178,7 @@
 [step_sigma_calc](#step_sigma_calc)
 [stopping](#stopping)
 [tda](#tda)
+[tddft_kernel_auxil](#tddft_kernel_auxil)
 [tddft_grid_quality](#tddft_grid_quality)
 [toldav](#toldav)
 [triplet](#triplet)
@@ -184,6 +210,7 @@
 [noft_readocc](#noft_readocc)
 [noft_nr_occ](#noft_nr_occ)
 [noft_qc_orb](#noft_qc_orb)
+[noft_ADAM_ORB](#noft_ADAM_ORB)
 [noft_ithresh_lambda](#noft_ithresh_lambda)
 [noft_lpower](#noft_lpower)
 [noft_npairs](#noft_npairs)
@@ -199,6 +226,7 @@
 [basis_path](#basis_path)
 [cc4s_input](#cc4s_input)
 [cc4s_output](#cc4s_output)
+[cube_margin](#cube_margin)
 [cube_nx](#cube_nx)
 [cube_ny](#cube_ny)
 [cube_nz](#cube_nz)
@@ -215,17 +243,21 @@
 [print_density_matrix](#print_density_matrix)
 [print_eri](#print_eri)
 [print_hartree](#print_hartree)
+[print_bare_energy](#print_bare_energy)
 [print_hdf5](#print_hdf5)
+[print_molden](#print_molden)
 [print_multipole](#print_multipole)
 [print_pdos](#print_pdos)
 [print_restart](#print_restart)
 [print_rho_grid](#print_rho_grid)
 [print_sigma](#print_sigma)
 [print_spatial_extension](#print_spatial_extension)
+[print_transition_dipole](#print_transition_dipole)
 [print_w](#print_w)
 [print_wfn](#print_wfn)
 [print_yaml](#print_yaml)
 [read_fchk](#read_fchk)
+[read_molden](#read_molden)
 [read_restart](#read_restart)
 [restart_input](#restart_input)
 [yaml_output](#yaml_output)
@@ -258,6 +290,7 @@
 [r_disc](#r_disc)
 [tddft_wfn_t0](#tddft_wfn_t0)
 [tddft_energy_shift](#tddft_energy_shift)
+[include_etf_in_ecp](#include_etf_in_ecp)
 [tddft_charge](#tddft_charge)
 [tddft_force](#tddft_force)
 [tddft_magnetization](#tddft_magnetization)
@@ -404,24 +437,6 @@ Sets the amount of output density-matrix for the next iteration. When the SCF cy
 **Description:**
 
 Calculates the spectral decomposition of the response function and then evaluate it on the frequency grid. Only valid for 'GW+FSOS'
-
-
----
-### approx_h_x2c
-
-**experimental**
-
-*Optional*
-
-**Family:** general
-
-**Type:** yes/no
-
-**Default:** yes
-
-**Description:**
-
-Build the X2C approximate Hamiltonian (H**new) to reproduce state energies. with  H = S C e C**-1, H**dagger S C e C**-1, and H**new = 1/2 ( H + H**dagger). Default yes.
 
 
 ---
@@ -717,24 +732,6 @@ Sets the total charge of the system. 0 is a neutral system. -2 is a doubly charg
 
 
 ---
-### check_cdsc_x2c
-
-**experimental**
-
-*Optional*
-
-**Family:** general
-
-**Type:** yes/no
-
-**Default:** yes
-
-**Description:**
-
-Check whether C**dagger S C = I. It sets S_x2c = S and X_x2c = X for large deviations from I. Also, builds the approximate Hamilronian H**new if required. Default yes.
-
-
----
 ### ci_greens_function
 
 **experimental**
@@ -851,6 +848,22 @@ EXPERIMENTAL. Perform a ground state calculation with complex molecular orbitals
 
 
 ---
+### correlation_singles
+
+*Optional*
+
+**Family:** post
+
+**Type:** yes/no
+
+**Default:** no
+
+**Description:**
+
+Add the correlation contribution for singles in MP2 or RPA. See Ren et al. PRL 106, 153003 (2011).
+
+
+---
 ### cphf_cpks_0
 
 *Optional*
@@ -864,6 +877,22 @@ EXPERIMENTAL. Perform a ground state calculation with complex molecular orbitals
 **Description:**
 
 Uses the non-interacting approximation to the CPHF/CPKS. Then, the polarizability is not computed (all two-body interactions are neglected).
+
+
+---
+### cube_margin
+
+*Optional*
+
+**Family:** io
+
+**Type:** real
+
+**Default:** 4.0
+
+**Description:**
+
+Sets the margin (in bohr, whatever length_unit) added around the atoms and the basis function centers to define the box of the cube files written in the real-time dynamics (print_cube_rho_tddft).
 
 
 ---
@@ -1141,6 +1170,22 @@ Sets the magnitude of the electric field along z
 
 
 ---
+### eri3_filter_tolerance
+
+*Optional*
+
+**Family:** general
+
+**Type:** real
+
+**Default:** 1e-06
+
+**Description:**
+
+Sets the threshold below which an eigenvalue of the 2-center Coulomb integral matrix is considered too small (genuine linear dependency in the auxiliary basis) and the corresponding auxiliary basis function is discarded when building the 3-center electron repulsion integrals.
+
+
+---
 ### eri3_genuine
 
 *Optional*
@@ -1377,7 +1422,7 @@ Sets the radius of the spherical cutoff of the Coulomb interaction with PBC. Def
 
 **Description:**
 
-Selects the Coulomb interaction treatment in the exchange when using PBC. So far, only 'bare' and 'spherical' (for spherical cutoff) exist. Check out `fft_coulomb_cutoff` for the sphere radius.
+Selects the Coulomb interaction treatment in the exchange (and in the CC4S Coulomb vertex) when using PBC. Possible values are 'bare' (G=0 term dropped), 'spherical' (for spherical cutoff), and 'mpb' (Massidda-Posternak-Baldereschi treatment of the G=0 term, PRB 48, 5058 (1993)). Check out `fft_coulomb_cutoff` for the sphere radius.
 
 
 ---
@@ -1499,13 +1544,13 @@ Force the reading of the ENERGY_QP file whatever the postscf choice.
 
 **Family:** post
 
-**Type:** yes/no
+**Type:** characters
 
-**Default:** no
+**Default:** manual
 
 **Description:**
 
-Triggers the neglect of core states in GW. H, He, Li, Be have no core states. B-Na have the 1s. Al-Ca have the 1s2s2p. Manual tuning could be achieved with ncoreg, ncorew.
+Triggers the neglect of core states in post scf calculations. ''manual'' freezes ncoreg states in G and ncorew states in W. ''no'' freezes no state. ''molgw'' or ''yes'' convention is H, He, Li, Be have no core states. B-Na have the 1s. Al-Ca have the 1s2s2p. ''gaussian'' uses the convention of gaussian code. ncoreg and ncorew are ignored unless frozencore is ''manual'' (non-zero values with ''no'' stop the code).
 
 
 ---
@@ -1673,6 +1718,22 @@ Considers a big RESTART as if it was a small RESTART.
 
 
 ---
+### include_etf_in_ecp
+
+*Optional*
+
+**Family:** rt_tddft
+
+**Type:** yes/no
+
+**Default:** no
+
+**Description:**
+
+Multiplies the non-local projectors of the moving projectile ECP by the electron translation factor exp(i v.r) (traveling pseudopotential of Stengel, Royo, Artacho, Phys. Rev. Lett. 136, 196401 (2026)). Only for excit_name='ION' and ECP evaluated with a quadrature (not GTH).
+
+
+---
 ### incore
 
 *Optional*
@@ -1739,8 +1800,6 @@ Works for scf='rsh', 'pbe-qidh', and 'b2plyp'. Sets the amount of Ec^MP2 correla
 ---
 ### kerker_k0
 
-**experimental**
-
 *Optional*
 
 **Family:** scf
@@ -1751,7 +1810,7 @@ Works for scf='rsh', 'pbe-qidh', and 'b2plyp'. Sets the amount of Ec^MP2 correla
 
 **Description:**
 
-Analog to k0 in Kerker preconditioning for metallic systems. Helps to damp charge oscillations to ensure better SCF convergence.
+Sets the wavevector k0 (in bohr^-1) of the Kerker preconditioning G^2/(G^2+k0^2) applied to the Hartree response to the density residual in the SCF mixing. Helps to damp long-range charge oscillations in elongated metallic systems. Values around 0.3 to 0.5 bohr^-1 worked best in first tests on sodium clusters. 0 switches it off. Requires an auxiliary basis.
 
 
 ---
@@ -1863,7 +1922,7 @@ Sets the density-matrix update method for SCF cycles. Possible choices are 'pula
 
 **Description:**
 
-Tells the code to move or not the position of the nuclei. Available options are 'no' or 'relax'.
+Tells the code to move or not the position of the nuclei. Available options are 'no', 'relax' (geometry optimization) or 'force' (forces at the input geometry, no motion).
 
 
 ---
@@ -1947,6 +2006,22 @@ Sets the number of atoms in the molecule. This is the number of lines to be read
 
 
 ---
+### natom_projectile
+
+*Optional*
+
+**Family:** system
+
+**Type:** integer
+
+**Default:** 1
+
+**Description:**
+
+Sets the number of atoms of the projectile (e.g. 2 for H2) when excit_name is a projectile. These are the last natom_projectile lines of the atom list, after the ghosts. All of them move rigidly with vel_projectile.
+
+
+---
 ### ncore_tddft
 
 *Optional*
@@ -1975,7 +2050,7 @@ Sets the number of frozen core states in the real-time dynamics.
 
 **Description:**
 
-Sets the number of frozen core states in the Green's function G.
+Sets the number of frozen core states in the Green's function G. Only used when frozencore is ''manual''.
 
 
 ---
@@ -1991,7 +2066,7 @@ Sets the number of frozen core states in the Green's function G.
 
 **Description:**
 
-Sets the number of frozen core states in the screened Coulomb interaction W, in TD-DFT, and in BSE.
+Sets the number of frozen core states in the screened Coulomb interaction W, in TD-DFT, and in BSE. Only used when frozencore is ''manual''.
 
 
 ---
@@ -2024,6 +2099,38 @@ Sets the number of neutral excitations to be calculated in TD-DFT or BSE.       
 **Description:**
 
 Sets the number of ghost atoms in the molecule. Used to place basis function where there is no atom. Useful for Basis Set Superposition Error
+
+
+---
+### nghost_projectile
+
+*Optional*
+
+**Family:** system
+
+**Type:** integer
+
+**Default:** 0
+
+**Description:**
+
+Sets the number of ghost atoms that move rigidly with the projectile (excit_name='ION' or 'ANTIION'). These are the last nghost_projectile ghost atoms of the list, just before the projectile. Their positions are given at t=0, like all the other atoms.
+
+
+---
+### noft_ADAM_ORB
+
+*Optional*
+
+**Family:** noft
+
+**Type:** yes/no
+
+**Default:** yes
+
+**Description:**
+
+Use the ADAM method in orbital optimization (default= 'yes').
 
 
 ---
@@ -2291,11 +2398,11 @@ Number of active electron pairs used in NOFT calcs. (default=1 pair).
 
 **Type:** yes/no
 
-**Default:** no
+**Default:** yes
 
 **Description:**
 
-Use quasi-Newton-Rapson method for the t and z amplitudes optimization in pCCD (default= 'no').
+Use Newton-Rapson method for the t and z amplitudes optimization in pCCD (default= 'yes').
 
 
 ---
@@ -2813,6 +2920,22 @@ Print all molecular orbitals to the WFN file (default=no)
 
 
 ---
+### print_bare_energy
+
+*Optional*
+
+**Family:** io
+
+**Type:** yes/no
+
+**Default:** no
+
+**Description:**
+
+Prints the bare QP energy difference contribution to each excitation energy to the yaml file.
+
+
+---
 ### print_bigrestart
 
 *Optional*
@@ -3069,6 +3192,22 @@ Prints electronic density along a line, which parameters must be provided in man
 
 
 ---
+### print_molden
+
+*Optional*
+
+**Family:** io
+
+**Type:** yes/no
+
+**Default:** no
+
+**Description:**
+
+Prints an MOLDEN type file
+
+
+---
 ### print_multipole
 
 *Optional*
@@ -3226,6 +3365,22 @@ Prints a RESTART_TDDFT file which contains wavefunction coefficients for the las
 **Description:**
 
 Prints the difference of transition density \sum_{ia} C_{ia}^n \phi_i(r) \phi_a(r) of each optical excitation n in cube files.
+
+
+---
+### print_transition_dipole
+
+*Optional*
+
+**Family:** io
+
+**Type:** yes/no
+
+**Default:** no
+
+**Description:**
+
+Prints the dipole \sum_ia (X_ia^n+Y_ia^n) <i|r|a> of each neutral excitation n in the YAML output file. This is quite some writing. To be used with care.
 
 
 ---
@@ -3427,6 +3582,22 @@ Triggers the reading of an external Gaussian formatted checkpoint file (named ga
 
 
 ---
+### read_molden
+
+*Optional*
+
+**Family:** io
+
+**Type:** characters
+
+**Default:** None
+
+**Description:**
+
+If not empty, it contains the name of a MOLDEN file to read. Useful to read a density-matrix file obtained from CFOUR and analyzed with 'print_rho_grid'.
+
+
+---
 ### read_restart
 
 *Optional*
@@ -3552,6 +3723,186 @@ Selects the LAPACK/ScaLAPACK diagonalization routines in the SCF cycles. Current
 **Description:**
 
 Shifts the energy of the projectile to tune its occupation. A positive value would depopulate the projectile (=creates a positive ion).
+
+
+---
+### scgw_beta
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 200.0
+
+**Description:**
+
+Sets the inverse temperature beta (in Ha^-1) of the finite-temperature Green's function used in the self-consistent GW (scGW) calculation. A larger value gets closer to the T=0 limit, but requires beta times the HOMO-LUMO gap to remain much larger than 1 for the intermediate representation (IR) sparse sampling to stay well-conditioned.
+
+
+---
+### scgw_diis_history
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** integer
+
+**Default:** 3
+
+**Description:**
+
+Sets the number of previous iterations kept in the DIIS (Pulay) extrapolation of the correlation self-energy Sigma_c and of the static potential dF in the self-consistent GW (scGW) calculation. scgw_mixing is used as the damping factor of the DIIS step. A value of 1 (or lower) switches back to plain linear mixing.
+
+
+---
+### scgw_e_tol
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 1e-08
+
+**Description:**
+
+Sets the total energy convergence criterion (in Hartree) of the self-consistent GW (scGW) cycle.
+
+
+---
+### scgw_ir_eps
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 1e-07
+
+**Description:**
+
+Sets the accuracy of the intermediate representation (IR) basis used to compress the imaginary-time and Matsubara Green's functions in the self-consistent GW (scGW) calculation.
+
+
+---
+### scgw_lw
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** yes/no
+
+**Default:** no
+
+**Description:**
+
+Evaluates the Klein and the Luttinger-Ward functionals (Omega + mu N) at each iteration of the self-consistent GW (scGW) calculation, as a diagnostic alongside the Galitskii-Migdal total energy. Being stationary, they are only second-order in the self-consistency error and they coincide at self-consistency. It is costly, hence switched off by default.
+
+
+---
+### scgw_mixing
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 0.7
+
+**Description:**
+
+Sets the linear mixing parameter used to update the correlation self-energy Sigma_c and the static potential dF at each iteration of the self-consistent GW (scGW) calculation.
+
+
+---
+### scgw_npade
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** integer
+
+**Default:** 16
+
+**Description:**
+
+Sets the number of Matsubara frequencies used in the Pade analytic continuation of Sigma_c that gives the quasiparticle energies at the end of the self-consistent GW (scGW) calculation. The frequencies with the lowest |omega_n| are used, together with their opposite. A second Pade fit with the same number of points on every other frequency estimates the sensitivity to the continuation.
+
+
+---
+### scgw_nscf
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** integer
+
+**Default:** 60
+
+**Description:**
+
+Sets the maximum number of self-consistency iterations in the self-consistent GW (scGW) calculation.
+
+
+---
+### scgw_save_memory
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** yes/no
+
+**Default:** yes
+
+**Description:**
+
+Selects how the distributed arrays of the self-consistent GW (scGW) calculation are redistributed among the MPI tasks. 'yes' uses the SCALAPACK routine PDTRAN, which needs no extra buffer. 'no' uses a single MPI_ALLTOALLV, which is faster but requires two extra buffers of the size of the local slice of the redistributed array.
+
+
+---
+### scgw_wmax_fact
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 3.0
+
+**Description:**
+
+Sets the maximum real frequency of the intermediate representation (IR) basis, as scgw_wmax_fact times the spectral spread (maximum minus minimum) of the HF orbital energies, in the self-consistent GW (scGW) calculation.
 
 
 ---
@@ -3745,6 +4096,240 @@ Calls for a smaller basis set used to represent the virtual orbital space with f
 
 
 ---
+### srg_dfac
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 1.0
+
+**Description:**
+
+EXPERIMENTAL. Sets the spacing of the W reference points used by srg_method=CONTOUR in units of delta=1/sqrt(srg_s). The spacing is D=min(srg_dfac*delta,srg_dmax), so it is srg_dmax at low srg_s and srg_dfac*delta at high srg_s. Smaller values are more accurate and need more blocks (see srg_nblock_max). Large molecules with diffuse basis sets may require 0.75 or smaller. It is only used when srg_fit=yes.
+
+
+---
+### srg_dmax
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 0.07
+
+**Description:**
+
+EXPERIMENTAL. Sets the largest spacing in Hartree of the W reference points used by srg_method=CONTOUR, see srg_dfac. It is only used when srg_fit=yes.
+
+
+---
+### srg_fit
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** yes/no
+
+**Default:** False
+
+**Description:**
+
+EXPERIMENTAL. With srg_method=CONTOUR, no (default) integrates directly in the variable a = x + i delta with one W solve per Gauss node, shared by all pairs and all intermediate states, without fits and without storing W (small memory, the nodes are distributed over MPI tasks, the number of nodes is set by srg_nodes_per_delta). yes fits W_{pq;r}(omega) with continued fractions from reference points on a row near the real axis and evaluates the fits (srg_dfac, srg_dmax and srg_nblock_max are only used in this case); it needs much more memory and is slower for large systems; the row points are pruned to those within 0.1 Ha of a frequency needed by the residue terms.
+
+
+---
+### srg_grid_file
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** characters
+
+**Default:** None
+
+**Description:**
+
+EXPERIMENTAL. Name of a file containing the imaginary frequencies used by srg_method=CONTOUR (first line the number of frequencies, then one frequency in Hartree per line, as written by the greenX minimax grid generator in wcoord.txt). When empty, a geometric grid of srg_nomega frequencies is used.
+
+
+---
+### srg_method
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** characters
+
+**Default:** CASIDA
+
+**Description:**
+
+EXPERIMENTAL. Selects the evaluation of the SRG self-energy of SRG_QSGW. CASIDA uses the RPA excitation energies and residues (Casida). CONTOUR uses W at imaginary and complex frequencies only, with no diagonalization of the RPA problem. With several MPI tasks, CONTOUR requires mpi_poorman='yes' (the 3-center integrals are replicated; the work is distributed over the reference frequencies and the intermediate states). Set the number of OpenMP and BLAS threads to at most the number of physical cores, since more threads than cores slow the contour integral down.
+
+
+---
+### srg_nblock_max
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** integer
+
+**Default:** 200
+
+**Description:**
+
+EXPERIMENTAL. Sets the maximum number of blocks of the continued-fraction fits of W used by srg_method=CONTOUR. A fit that reaches this limit is truncated and a warning is issued. Truncated fits make the self-energy noisy and can prevent the SCF from converging, so increase the limit when the warning appears. Finer reference-point spacings (smaller srg_dfac) need more blocks. It is only used when srg_fit=yes.
+
+
+---
+### srg_nodes_coarse
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 0.0
+
+**Description:**
+
+EXPERIMENTAL. With srg_method=CONTOUR and srg_fit=no, number of Gauss nodes per delta used instead of srg_nodes_per_delta while the density-matrix convergence criterion of the previous SCF cycle is larger than srg_stage_tol (staged accuracy, cheaper early cycles). 0 switches the staging off.
+
+
+---
+### srg_nodes_per_delta
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 5.0
+
+**Description:**
+
+EXPERIMENTAL. Sets the number of Gauss nodes per delta=1/sqrt(srg_s) along the integration line when srg_method=CONTOUR and srg_fit=no. Larger values are more accurate (about 4 gives 1e-5 Ha, 5 gives 1e-7 Ha and 6 gives 1e-9 Ha on the self-energy for water) and cost proportionally more W solves.
+
+
+---
+### srg_nomega
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** integer
+
+**Default:** 8
+
+**Description:**
+
+EXPERIMENTAL. Sets the number of imaginary frequencies used by srg_method=CONTOUR. 8 is sufficient for srg_s of 50 or more (the HOMO and LUMO then coincide with the Casida route in the tests); use 16 for srg_s below 50 (with 8, the HOMO of C4H10 differs by 0.03 meV at srg_s=20 and by 0.14 meV at srg_s=10, with 16 not at all).
+
+
+---
+### srg_s
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 500.0
+
+**Description:**
+
+EXPERIMENTAL. Sets the flow parameter s (in Hartree^-2) of the similarity renormalization group (SRG) static self-energy used by SRG_QSGW. Large s tends to the usual qsGW self-energy.
+
+
+---
+### srg_single_precision
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** yes/no
+
+**Default:** True
+
+**Description:**
+
+EXPERIMENTAL. With srg_method=CONTOUR and srg_fit=no, performs the two contractions of the screened interaction with the 3-center integrals in single precision (the solves stay in double precision). This is about 1.4 times faster for the whole W evaluation and changes the self-energy by less than the accuracy of the quadrature in the cases tested. The noise of the single precision limits the convergence criterion of the SCF to about 1e-9, so use no for tolscf below 1e-9.
+
+
+---
+### srg_stage_tol
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** real
+
+**Default:** 0.0001
+
+**Description:**
+
+EXPERIMENTAL. Threshold on the density-matrix convergence criterion below which the full srg_nodes_per_delta is used (see srg_nodes_coarse). The switch is one-way, once the full number of nodes is used, it is kept.
+
+
+---
+### srg_stream_w
+
+**experimental**
+
+*Optional*
+
+**Family:** post
+
+**Type:** yes/no
+
+**Default:** True
+
+**Description:**
+
+EXPERIMENTAL. With srg_method=CONTOUR, srg_fit=no and a single MPI task, does not store W at the imaginary frequencies for all pairs and all intermediate states r. Only the auxiliary-basis matrices Wtilde(i omega) are kept and W is rebuilt one r at a time in the imaginary-axis part. This lowers the peak memory from N^3 npair-sized arrays to the 3-center integrals alone, with the same results and about the same cost.
+
+
+---
 ### step_sigma
 
 *Optional*
@@ -3921,6 +4506,22 @@ Number of stored previous hamiltonian matrices for its extrapolation in the real
 
 
 ---
+### tddft_kernel_auxil
+
+*Optional*
+
+**Family:** post
+
+**Type:** yes/no
+
+**Default:** no
+
+**Description:**
+
+Turns on or off the resolution-of-the-identity approximation in the TDDFT kernel. Speeds-up the calculations, but uses more memory.
+
+
+---
 ### tddft_magnetization
 
 *Optional*
@@ -3949,7 +4550,7 @@ Sets the number of unpaired electrons for real-time TDDFT calculations. In other
 
 **Description:**
 
-Sets the predictor-corrector scheme in the real-time dynamics.
+Sets the predictor-corrector scheme in the real-time dynamics. With 'PC1' and 'MB_PC1', the Hamiltonian, the energies, the forces and the projectile position are evaluated at the middle of each step only. They are printed with that time ('RT-TDDFT Evaluation time' in the output, first column of time_data.dat), half a time step before the time of the propagated wavefunctions.
 
 
 ---
@@ -4244,6 +4845,6 @@ Specifies a file name or path for the YAML formatted output. Default is `molgw.y
 
 
 
-*Generated by input_variables.py on 13 March 2026*
+*Generated by input_variables.py on 03 December 2026*
 
 

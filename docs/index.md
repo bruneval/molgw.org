@@ -5,7 +5,7 @@
 ![proton_in_lif](img/lif_channel_ACQZ_translucent.gif)
 *A swift proton in rocksalt LiF within Real-time TD-DFT [from [X. Qi et al., Phys. Rev. Lett. (2022)](http://dx.doi.org/10.1103/PhysRevLett.128.043401)]*
 
-## :tada: [MOLGW version 3.4 is out](https://github.com/molgw/molgw/discussions/48) :tada:
+## :tada: [MOLGW version 3.5 is out](https://github.com/molgw/molgw/discussions/62) :tada:
 
 ## MOLGW: What is it?
 
@@ -49,20 +49,27 @@ It implements a self-consistent mean-field calculation, followed by a many-body 
 - range-separated hybrid: HSE06, CAM-B3LYP, LC-$\omega$PBE, OTRSH, BNL
 - Hartree-Fock
 - Double-hybrids
+- X2C relativistic HF/DFT
+- HF/DFT Bogoliubov
+
+**MOLGW** can calculate analytic forces for HF and DFT and optimize geometries.
 
 **MOLGW** can calculate the electron quasiparticle energies within different flavors of the Many-body perturbation theory:
 
 - Standard one-shot calculations: $G_0W_0$
 - Eigenvalue-self-consistent calculations: ev$GW$
 - Quasiparticle-Self-consistent $GW$: QS$GW$
+- Fully self-consistent $GW$ and GF2 at finite temperature
+- Vertex corrections: $GW$+SOSEX, $GW$+2SOSEX, $G3W2$, TDHF self-energies
 - Static COHSEX
 - Self-consistent COHSEX
-- PT3, also known as Electron Propagator Theory
+- PT2 and PT3, also known as Electron Propagator Theory
 
 
 **MOLGW** also has some density-matrix theory features:
 
 - linearized $GW$ density-matrix
+- correlated density matrices from MP2 and RPA
 - Natural Orbital functional Theory (NOFT)
 
 
@@ -77,5 +84,7 @@ Incidentally, **MOLGW** can calculate the MBPT total energies within a few popul
 - Random-Phase Approximation, RPAx
 - MP2
 - Full Configuration-Interaction for *very few* electrons
+
+**MOLGW** can export its Coulomb integrals to [CC4S](https://manuals.cc4s.org/) for coupled-cluster post-processing.
 
 
