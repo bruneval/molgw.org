@@ -131,6 +131,21 @@ You may also consult the [Discussions](https://github.com/molgw/molgw/discussion
     Once the self-consistency is reached, $\epsilon_i^{(n-1)}=\epsilon_i^{(n)}$, and the final result is insensitive to this technical choice:
     the self-energy is evaluated at the correct self-consistent quasiparticle energy!
 
+??? question "How to use **MOLGW** with many CPUs?"
+
+    **Answer:** a few settings make a large difference when running on many MPI tasks.
+
+    - **Choose a better SCALAPACK grid for the 3-center integrals** with `eri3_nprow` and `eri3_npcol`.
+    By default, the 3-center integrals $(\alpha\beta|P)$ are distributed over the auxiliary basis functions $P$ only.
+    This distribution is the most convenient for the SCF and $GW$ parts, but it is not adequate for the calculation of the integrals themselves.
+    `eri3_nprow` and `eri3_npcol` change the distribution during this preparation step only:
+    the rest of the calculation still uses the distribution over $P$.
+    Their product must be equal to the number of MPI tasks, otherwise **MOLGW** decides on its own.
+    A grid with balanced numbers of rows and columns is usually more efficient, for instance `eri3_nprow=32` and `eri3_npcol=64` for 2048 MPI tasks.
+    - **Use ELPA for the diagonalizations.** Compile **MOLGW** with [ELPA](tuto_compilation.md) and select it with
+    `postscf_diago_flavor='L'` (CPU) or `postscf_diago_flavor='G'` (GPU) for the $GW$ part,
+    and with `scf_diago_flavor` for the SCF cycles.
+
 
 ## BSE / TDDFT calculation
 
